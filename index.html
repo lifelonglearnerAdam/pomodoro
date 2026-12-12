@@ -1,39 +1,61 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一刻 · 专注工作台</title>
-<link rel="stylesheet" href="desk.css">
-<script defer src="clock.js"></script>
-<script defer src="desk.js"></script>
-</head>
-<body>
-<header><strong><i></i> 一刻 <small>FOCUS LOG</small></strong><span id="date"></span></header>
-<main>
-  <section class="dial">
-    <div class="line"><span id="phase" role="status">专注</span><button id="sound" aria-pressed="false">提示音 · 关</button></div>
-    <div id="ring"><div><div id="time" role="timer">25:00</div><p id="caption">自由专注</p></div></div>
-    <div class="presets" aria-label="专注分钟数">
-      <button>15</button><button>25</button><button>45</button><button>60</button><small>分钟</small>
+<html lang="zh-CN" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#066fd1" />
+    <title>一刻 · 学习与工作</title>
+    <link rel="stylesheet" href="vendor/tabler.min.css" />
+    <link rel="stylesheet" href="desk.css" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="icon" href="mark.svg" />
+    <script defer src="clock.js"></script>
+    <script defer src="planner.js"></script>
+    <script defer src="desk.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="navbar navbar-expand-md d-print-none">
+        <div class="container-xl gap-2">
+          <a class="navbar-brand p-0" href="#today"
+            ><img width="30" height="30" src="mark.svg" alt="" />一刻</a
+          >
+          <nav id="nav" class="nav nav-pills" aria-label="工作区"></nav>
+          <div class="btn-list ms-auto flex-nowrap" id="quick"></div>
+        </div>
+      </header>
+      <div class="page-wrapper">
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <div class="page-pretitle" id="date"></div>
+                <h1 class="page-title" id="title"></h1>
+              </div>
+              <div class="col-auto ms-auto" id="tools"></div>
+            </div>
+          </div>
+        </div>
+        <main class="page-body">
+          <div class="container-xl">
+            <div class="alert alert-warning" role="alert" id="warning" hidden></div>
+            <div id="view"></div>
+          </div>
+        </main>
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl d-flex justify-content-between gap-2 flex-wrap">
+            <span>数据保存在当前浏览器 · <a href="#settings">备份与恢复</a></span>
+            <a href="https://tabler.io" rel="noreferrer">Tabler UI</a>
+          </div>
+        </footer>
+      </div>
     </div>
-    <div class="controls"><button id="toggle">开始专注</button><button id="reset">重置</button><button id="skip" hidden>跳过休息</button></div>
-    <p class="help" id="hint"></p>
-  </section>
-  <div class="side">
-    <section class="chart">
-      <div class="line"><h2>今天</h2><label>目标 <select id="goal" aria-label="每日目标轮数"></select> 轮</label></div>
-      <div class="totals"><b id="total">0</b> 分钟 <span id="rounds"></span></div>
-      <div id="week" aria-label="最近七天专注时长"></div>
-    </section>
-    <section class="tasks">
-      <div class="line"><h2>接下来做什么？</h2><small id="left"></small></div>
-      <form id="add"><input id="task" aria-label="新任务" maxlength="70" placeholder="写下一个具体的小目标" required><button>添加</button></form>
-      <ul id="queue"></ul>
-      <button id="clear" hidden>移除已完成的任务</button>
-    </section>
-  </div>
-</main>
-<footer><span id="storage">记录只保存在这台设备 · 空格键开始或暂停</span><button id="export">导出记录 ↓</button></footer>
-</body>
+    <dialog id="editor" class="card" aria-labelledby="edit-title"></dialog>
+    <div
+      class="position-fixed bottom-0 start-50 translate-middle-x mb-4"
+      id="message"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </body>
 </html>

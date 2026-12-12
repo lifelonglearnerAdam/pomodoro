@@ -13,7 +13,8 @@ test('a late callback still starts the break at the actual boundary', () => {
 
 test('restoring after a weekend credits exactly one real session', () => {
   const s = clock.initial();
-  s.tasks.push({id:1,name:'demo'}); s.selected = 1;
+  s.tasks.push({ id: 1, name: 'demo' });
+  s.selected = 1;
   clock.toggle(s, 1000);
   const resumed = JSON.parse(JSON.stringify(s));
   for (let i = 0; i < 4; i++) clock.sync(resumed, 300000000);
@@ -29,6 +30,6 @@ test('pauses preserve sub-second precision and do not count idle time', () => {
   clock.toggle(s, 733);
   clock.toggle(s, 50000);
   assert.equal(s.deadline, 50000 + 25 * clock.minute - 633);
-  assert.equal(clock.sync(s,s.deadline-1), false);
-  assert.equal(clock.sync(s,s.deadline), true);
+  assert.equal(clock.sync(s, s.deadline - 1), false);
+  assert.equal(clock.sync(s, s.deadline), true);
 });
